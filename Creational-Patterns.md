@@ -41,7 +41,23 @@ Builder pattern builds a complex object using simple objects and using a step by
 ### Implementation
 Let's say we have a business case of fast-food restaurant where a typical meal could be a burger and a cold drink. Burger could be either a Veg Burger or Chicken Burger and will be packed by a wrapper. Cold drink could be either a coke or pepsi and will be packed in a bottle. We are going to create an Item interface representing food items such as burgers and cold drinks and concrete classes implementing the Item interface and Packaging interface representing packaging of food items and concrete classes implementing the Packaging interface as burger would be packed in wrapper and cold drink would be packed as bottle. We would then create a Meal class having ArrayList of Item and MealBuilder to build different types of Meal objects by combining Item. UML Diagram:
 
-![](https://i.imgur.com/dSkSaQC.png)
+![](https://i.imgur.com/kfWKOhW.png)
 
 ### My observations
 Well, this one is not as simple as others, or at least an example is rather more sophisticating looking. Anyway, I think the idea is much simpler than it looks like. So, basically speaking, let's say we have several Meal variations. If those Meals are like meals in restaurant Menu, that would mean we will use the same meals variation many times. As such, instantiation of Meal object directly won't make much sense and will only complicate maintainability of the code. Because of that we have to add an additional layer of abstraction, in the form of MealBuilder class that would basically have "recipe" for the specific meal already prepared (which will also mean that anytime we will want to change the recipe we will be able to do that in one place, hence the maintainability). Now, when it comes to other parts... Using Item interface, instead of specific items like VegBurger/Coke/etc. also helps us with maintainability and scalability of the program (anytime we will need to add a "new" item we can just create a class of that item and implement it using already defined interface). Same thing goes for Packaging interface. As for the usage of abstract classes in Burger and ColdDrink, my guess is that it helps with flexibility of the class... Since Abstract Classes allow us having not only public abstract methods but also non-public/non-abstract methods, it gives us an ability to make a "flexible" non-instantiable class that can be used as both blueprint for the main classes and as a base class (for sub classes). 
+
+## Pattern 5: Prototype Pattern
+
+Prototype pattern refers to creating a duplicate object while keeping performance in mind. It involves implementing a prototype interface which tells to create a clone of the current object. It's often used when creation of object directly is costly. For example, an object is to be created after a costly database operation. We can cache the object, returns its clone on next request and update the database as and when needed thus reducing database calls.
+
+### Implementation
+Let's create an abstract class Shape and concrete classes extending the Shape class. A class ShapeCache is defined as a next step which stores shape objects in Hashtable and returns their clone when requested. UML Diagram:
+
+![](https://i.imgur.com/oDrRYgA.png)
+
+### My observations
+This one is a bit tricky because I still can't wrap my head around it... I think the problem is in the Shape object from getShape method... So, basically, since java doesn't have "return by reference", every thing it "returns" is returned by value. So when we "find" an object inside of the cached shapeMap we can't return that object specifically, rather we are returning a copy of that object... now, depending on the object, the creation of the copy of that object might be quite performance heavy operation... and because of that, rather than returning an object (which would require a creation of a new object) we can return a "clone" of that object. One important thing to notice is that our Shape abstract class should implement Cloneable interface... The thing is, in java there are such interfaces as marker interface (empty interface without methods and fields) and those interfaces help "Object" class to figure out if class can use some methods or not (because every class is a sub class of an Object). In our case, we need clone method which is implemented in Object but in order to get an access to it in our class we have to "implement" Cloneable interface so it would basically tell an Object class that we have a permission to use clone method.
+
+## Pattern 6: 
+
+
