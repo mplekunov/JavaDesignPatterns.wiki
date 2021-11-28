@@ -17,7 +17,7 @@ Abstract Factory patterns are basically a factory of factories which are also ca
 ### Implementation
 Essentially it's the same pattern as Factory pattern, the main difference is that we are putting small Factory patterns into one big Abstract Factory which we can use to call needed small factory. In our case, let's say we want to add Rounded shapes and we want to use another Factory pattern for rounded shapes. Now, in order to "ease" the usage of our API we can create an Abstract class (a class that cannot be instantiated -- similar to interface -- but can have private methods/fields and can have one or zero abstract methods - method without implementation) and make our ShapeFactory and RoundedShapeFactory implement it. Then, we can create a FactoryProducer class which will be responsible for providing user with "required" factory, depending on whether they need rounded shape or not. The idea can be better described through UML diagram
 
-![](https://imgur.com/a/C2rQVNC)
+![](https://i.imgur.com/2waaEuZ.png)
 
 ### My observations
 So, from my current understanding, the idea is quite simple. We basically create an additional layer of abstraction to A: hide an implementation of both Factories from the user, and B: ease the maintainability of the code by applying the same idea we used in our "simple" Factory pattern towards Abstract Factory pattern.  
