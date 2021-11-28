@@ -57,7 +57,3 @@ Let's create an abstract class Shape and concrete classes extending the Shape cl
 
 ### My observations
 This one is a bit tricky because I still can't wrap my head around it... I think the problem is in the Shape object from getShape method... So, basically, since java doesn't have "return by reference", every thing it "returns" is returned by value. So when we "find" an object inside of the cached shapeMap we can't return that object specifically, rather we are returning a copy of that object... now, depending on the object, the creation of the copy of that object might be quite performance heavy operation... and because of that, rather than returning an object (which would require a creation of a new object) we can return a "clone" of that object. One important thing to notice is that our Shape abstract class should implement Cloneable interface... The thing is, in java there are such interfaces as marker interface (empty interface without methods and fields) and those interfaces help "Object" class to figure out if class can use some methods or not (because every class is a sub class of an Object). In our case, we need clone method which is implemented in Object but in order to get an access to it in our class we have to "implement" Cloneable interface so it would basically tell an Object class that we have a permission to use clone method.
-
-## Pattern 6: 
-
-
