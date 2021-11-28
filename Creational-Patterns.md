@@ -15,9 +15,27 @@ I think factory can be very useful because they provide additional layer of flex
 Abstract Factory patterns are basically a factory of factories which are also called "super-factories". In Abstract Factory pattern an interface is responsible for creating a factory of related objects without explicitly specifying their classes.
 
 ### Implementation
-Essentially it's the same pattern as Factory pattern, the main difference is that we are putting small Factory patterns into one big Abstract Factory which we can use to call needed small factory. In our case, let's say we want to add Rounded shapes and we want to use another Factory pattern for rounded shapes. Now, in order to "ease" the usage of our API we can create an Abstract class (a class that cannot be instantiated -- similar to interface -- but can have private methods/fields and can have one or zero abstract methods - method without implementation) and make our ShapeFactory and RoundedShapeFactory implement it. Then, we can create a FactoryProducer class which will be responsible for providing user with "required" factory, depending on whether they need rounded shape or not. The idea can be better described through UML diagram
+Essentially it's the same pattern as Factory pattern, the main difference is that we are putting small Factory patterns into one big Abstract Factory which we can use to call needed small factory. In our case, let's say we want to add Rounded shapes and we want to use another Factory pattern for rounded shapes. Now, in order to "ease" the usage of our API we can create an Abstract class (a class that cannot be instantiated -- similar to interface -- but can have private methods/fields and can have one or zero abstract methods - method without implementation) and make our ShapeFactory and RoundedShapeFactory implement it. Then, we can create a FactoryProducer class which will be responsible for providing user with "required" factory, depending on whether they need rounded shape or not. UML Diagram:
 
 ![](https://i.imgur.com/2waaEuZ.png)
 
 ### My observations
 So, from my current understanding, the idea is quite simple. We basically create an additional layer of abstraction to A: hide an implementation of both Factories from the user, and B: ease the maintainability of the code by applying the same idea we used in our "simple" Factory pattern towards Abstract Factory pattern.  
+
+## Pattern 3: Singleton Pattern
+
+Singleton pattern involves a single class which is responsible to create an object while making sure that only single objects gets created. This class provides a way to access its only object which can be accessed directly without need to instantiate the object of the class.
+
+### Implementation
+Let's create a SingleObject class which will have its constructor as private and have a static instance of itself. A SingleObject class will provide a public static method which will return its own stored instance. UML Diagram:
+
+![](https://i.imgur.com/5fO7jCj.png)
+
+### My observations
+Once again, implementation is quite straightforward. We basically create a class and restrict its ability to be instantiated... and it's instantiated at the moment of object creation, so, as soon as we create an object of Singleton we "automatically" create an instance of that object. The creation of an object is thread safe, but if we have a big class, there could be an impact on application performance. In order to create a thread safe object without having a performance impact a "Double Checked Locking" pattern can be used.
+
+## Pattern 4: Builder Pattern
+
+Builder pattern builds a complex object using simple objects and using a step by step approach. The builder is independent of other objects.
+
+### Implementation
