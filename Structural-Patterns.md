@@ -10,7 +10,7 @@ Let's say we have a MediaPlayer interface and concrete class AudioPlayer impleme
 ### My observations
 So, the main idea is focused on development of "digital" variant of adapter... The adapter pattern looks like a physical adapter, works like a physical adapter, feels like a physical adapter and even smells like a physical adapter... There is nothing else to it, we are just creating a design pattern while keeping in mind the properties of physical adapter. Small note, it's worth looking at the implementation. AudioPlayer only knows about existence of an interface "Media Adapter" and the "type" of file it can play. It has no idea about actual implementation of MediaAdapter and it doesn't know about existence of concrete classes that implements AdvancedAudioPlayer interface.
 
-Pattern 7: Bridge Pattern
+## Pattern 7: Bridge Pattern
 
 Bridge Patter involves an interface which acts as a bridge which makes the functionality of concrete classes independent from interface implementer classes. Both types of classes can be altered structurally without affecting each other.
 
@@ -22,7 +22,7 @@ Let's say we have a DrawAPI interface which is acting as a bridge implementer an
 ### My observations
 We have our abstract class which abstracts implementation of shapes from interface that user will use. That way we can create different kind of shapes, like circle, square, oval etc. Now, if we want to add some functionality to our existing concrete classes which extends Shape, we have basically two ways. The first one would be editing the concrete class, which is a bad practice because we not always have an access to the source code of that class (when it comes as a compiled library as an example). The second one would be creating an interface which will be acting as a "bridge" extending the functionality of those concrete classes available through different interface. So, the idea is simple because we basically abstract an "abstraction" from implementation. 
 
-Pattern 8: Filter Pattern
+## Pattern 8: Filter Pattern
 
 Filter Pattern or Criteria Pattern enables developers to filter a set of objects using different criteria and chaining them in a decoupled way through logical operations. 
 
@@ -34,7 +34,7 @@ Let's say we want to create a Person object, Criteria interface and concrete cla
 ### My observations
 I think this pattern is one of the most useful ones because we can have logic regarding each criteria implemented inside of each individual concrete class, so it adds an abstraction. If we will ever need to modify that logic, we can do so in their respective class, if we will ever need to add some new filter, we can also do that by creating new concrete class which will be implementing same Criteria interface. 
 
-Pattern 9: Composite Pattern
+## Pattern 9: Composite Pattern
 
 Composite Pattern is used when we need to treat a group of objects in a similar way as single object. It composes objects in term of a tree structure to represent part as well as whole hierarchy. It creates a class that contains group of its own objects. This class provides ways to modify its group of same objects.
 
@@ -46,7 +46,7 @@ Let's say we have a class Employee which acts as composite pattern actor class. 
 ### My observations
 I think it's one of the most useful patterns as it helps to avoid creation of useless "classification" classes that you would need to create otherwise in order to implement the same feature. In case of an employee, we would need to create different classes like CEO, Clerk and etc. if it wasn't for this pattern. This would mean that we would just end up having too many useless classes to maintain. 
 
-Pattern 10: Decorator Pattern
+## Pattern 10: Decorator Pattern
 
 Decorator patterns allows a user to add new functionality to an existing object without altering its structure. It creates a decorator class which wraps the original class and provides additional functionality keeping class methods signature intact.
 
@@ -90,7 +90,7 @@ Proxy Pattern is all about having a class that represents functionality of anoth
 ### Implementation
 We are going to create an Image interface and concrete classes implementing the Image interface. ProxyImage is a proxy class to reduce memory footprint of RealImage object loading. 
 
-
+![](https://i.imgur.com/lw6oWD2.png)
 
 
 
